@@ -1,0 +1,161 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 220 76% 5%;
+    --foreground: 160 58% 94%;
+
+    --card: 218 65% 8%;
+    --card-foreground: 160 58% 94%;
+
+    --popover: 222 68% 6%;
+    --popover-foreground: 160 58% 94%;
+
+    --primary: 194 100% 54%;
+    --primary-foreground: 212 100% 95%;
+
+    --secondary: 153 94% 42%;
+    --secondary-foreground: 160 58% 94%;
+
+    --muted: 220 45% 16%;
+    --muted-foreground: 190 45% 72%;
+
+    --accent: 168 87% 52%;
+    --accent-foreground: 212 100% 96%;
+
+    --destructive: 354 84% 54%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 52% 16%;
+    --input: 220 52% 18%;
+    --ring: 194 100% 54%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 76% 5%;
+
+    --sidebar-foreground: 160 58% 94%;
+
+    --sidebar-primary: 194 100% 54%;
+
+    --sidebar-primary-foreground: 212 100% 96%;
+
+    --sidebar-accent: 153 94% 42%;
+
+    --sidebar-accent-foreground: 160 58% 94%;
+
+    --sidebar-border: 220 52% 16%;
+
+    --sidebar-ring: 168 87% 52%;
+
+    --font-sans: "Poppins", "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    --font-display: "Orbitron", "Poppins", sans-serif;
+  }
+
+  .dark {
+    --background: 210 40% 98%;
+    --foreground: 222 61% 6%;
+
+    --card: 210 40% 97%;
+    --card-foreground: 222 61% 6%;
+
+    --popover: 210 40% 99%;
+    --popover-foreground: 222 61% 6%;
+
+    --primary: 213 94% 42%;
+    --primary-foreground: 212 100% 96%;
+
+    --secondary: 159 89% 32%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 30% 86%;
+    --muted-foreground: 215 32% 36%;
+
+    --accent: 192 92% 40%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 70% 40%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 18% 80%;
+    --input: 210 16% 78%;
+    --ring: 213 94% 42%;
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 222 61% 6%;
+    --sidebar-primary: 213 94% 42%;
+    --sidebar-primary-foreground: 212 100% 96%;
+    --sidebar-accent: 159 89% 32%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 210 22% 84%;
+    --sidebar-ring: 213 94% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "salt" 1, "ss01" 1;
+    background-image: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.08), transparent 55%),
+      radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.12), transparent 60%),
+      radial-gradient(circle at 30% 80%, rgba(34, 197, 94, 0.06), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.25);
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: theme("backgroundImage.section-grid");
+    background-size: theme("backgroundSize.grid");
+  }
+
+  .bg-hero-grid {
+    background-image: theme("backgroundImage.hero-grid");
+  }
+
+  .bg-map-overlay {
+    background-image: theme("backgroundImage.map-overlay");
+  }
+}
+
+.custom-tooltip {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
